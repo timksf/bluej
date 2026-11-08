@@ -34,6 +34,13 @@ EXTRA_FLAGS+=-show-schedule -D "BSV_TIMESCALE=1ps/1ps" -keep-inlined-boundaries 
 # User configuration
 ###
 
+# ECP5 user JTAG (JTAG_Lattice, TestLatticeJTAG): BLUELATTICE=<path to bluelattice>, SIM_TYPE=VERILOG
+BLUELATTICE ?=
+ifneq ($(BLUELATTICE),)
+EXTRA_BSV_LIBS+=$(BLUELATTICE)/src
+EXTRA_FLAGS+=-vsearch +:$(CURDIR)/test/models:$(BLUELATTICE)/rtl
+endif
+
 # Comment the following line if -O3 should be used during compilation
 # Keep uncommented for short running simulations
 CXX_NO_OPT := 1
