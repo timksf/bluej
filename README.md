@@ -142,6 +142,8 @@ Library modules and FPGA examples in `hdl/src`:
 | [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `connect_bscane2_to_target` | Forwards BSCANE2 control and TDI/TDO to a scan target. |
 | [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `connect_bscane2_ctrl` | Forwards BSCANE2 capture, shift, update, and select signals to a BlueJ endpoint. |
 | [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `mkBSCAN2JTAG` | Decodes a Xilinx USER-chain tunnel into nested-TAP signals and clocks. |
+| [JTAG_Lattice.bsv](hdl/src/JTAG_Lattice.bsv) | `mkJTAGG_BlueJ` | Presents an ECP5 JTAGG user chain (ER1/ER2) with BSCANE2 control semantics; optional LUT-delayed TCK. Needs BlueLattice. |
+| [JTAG_Lattice.bsv](hdl/src/JTAG_Lattice.bsv) | `connect_jtagg_to_target` | Forwards JTAGG control and TDI/TDO to a scan target clocked by its TCK. |
 | [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `pack_clock` | Exposes a Bluespec clock as a single-bit signal. |
 | [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `unpack_clock` | Converts a single-bit signal into a Bluespec clock. |
 | [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `unpack_reset` | Converts a single-bit signal into a reset associated with the supplied clock. |
@@ -219,6 +221,13 @@ Use `SIM_TYPE=VERILOG` to compile a test through Icarus Verilog:
 
 ```bash
 make -C hdl RUN_TEST=TestTAP SIM_TYPE=VERILOG sim
+```
+
+The ECP5 user JTAG test runs the adapter against a behavioral model of the hard TAP in
+[`hdl/test/models`](hdl/test/models) and needs BlueLattice:
+
+```bash
+make -C hdl RUN_TEST=TestLatticeJTAG SIM_TYPE=VERILOG VSIM=iverilog BLUELATTICE=<path to bluelattice> sim
 ```
 
 ## OpenOCD Simulation
