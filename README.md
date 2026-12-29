@@ -108,74 +108,49 @@ interface returned by the context module. See
 [`TestSystemAPI.bsv`](hdl/test/TestSystemAPI.bsv) for all endpoint variants and
 [`jtag_clocking.md`](docs/jtag_clocking.md) for clocking requirements.
 
-## Modules
-
-Library modules and FPGA examples in `hdl/src`:
-
-| Source file | Module | Description |
-| --- | --- | --- |
-| [JTAG_TAP.bsv](hdl/src/JTAG_TAP.bsv) | `mkJTAG_TAP_FSM` | Implements the 16-state JTAG TAP state machine. |
-| [JTAG_TAP.bsv](hdl/src/JTAG_TAP.bsv) | `mkJTAG_TAP_Controller` | Decodes instructions and controls endpoint scans with IDCODE, BYPASS, and optional registered TDO. |
-| [JTAG_TAP.bsv](hdl/src/JTAG_TAP.bsv) | `tapConnect` | Connects a TAP controller to an indexed JTAG endpoint. |
-| [JTAG_Types.bsv](hdl/src/JTAG_Types.bsv) | `jtagConnect` | Forwards TAP control signals to an indexed downstream endpoint. |
-| [JTAG_Reg.bsv](hdl/src/JTAG_Reg.bsv) | `mkJTAGReg` | Implements a capture, shift, and update data register without a reset value. |
-| [JTAG_Reg.bsv](hdl/src/JTAG_Reg.bsv) | `mkJTAGRegR` | Implements a data register with an optional reset value for its update register. |
-| [JTAG_Reg.bsv](hdl/src/JTAG_Reg.bsv) | `mkJTAGInstructionReg` | Implements an instruction register with configurable capture and TAP-reset values. |
-| [JTAG_Reg.bsv](hdl/src/JTAG_Reg.bsv) | `mkJTAGBypass` | Implements the single-bit BYPASS data register. |
-| [JTAG_Reg_Sync.bsv](hdl/src/JTAG_Reg_Sync.bsv) | `mkJTAG_Reg_Sync` | Transfers register data and JTAG events between TCK and the system clock domain. |
-| [JTAG_Reg_Sync.bsv](hdl/src/JTAG_Reg_Sync.bsv) | `mkJTAG_Reg_SyncR` | Provides a synchronized JTAG register with an optional update-register reset value. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_meta_config` | Sets the IDCODE version, manufacturer, and part fields. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_set_reg_tdo` | Configures whether the TAP registers TDO. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_set_idcode_instr` | Assigns the IDCODE instruction encoding. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_rst_to_idcode` | Selects IDCODE after TAP reset. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_rst_to_bypass` | Selects BYPASS after TAP reset. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_enable_debug` | Enables TAP debug output. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_scan_endpoint` | Registers a standard scan target at a specified instruction. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_endpoint` | Registers a data-register endpoint at a specified instruction. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_reg_ro` | Adds a read-only data-register endpoint. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_reg_wo` | Adds a write-only data-register endpoint with update notification. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_reg_rw` | Automatically updates a design register; returns `Empty`. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_reg_io` | Captures a separate readback value and automatically writes a destination register; returns `Empty`. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_reg_pulse` | Adds an endpoint that generates a pulse on update. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_sync_reg_ro` | Adds a read-only endpoint synchronized from the system clock domain. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_sync_reg_wo` | Adds a write-only endpoint synchronized to the system clock domain. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_sync_reg_rw` | Automatically updates a system-clocked design register; returns `Empty`. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_sync_reg_io` | Synchronizes separate readback and destination-register writes; returns `Empty`. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `jtag_sync_reg_pulse` | Adds an endpoint that delivers update pulses to the system clock domain. |
-| [JTAG_System.bsv](hdl/src/JTAG_System.bsv) | `build_jtag_system` | Builds a pin-level TAP from the collected endpoints and configuration. |
-| [JTAG_BusAdapter.bsv](hdl/src/JTAG_BusAdapter.bsv) | `mkJTAG_BusAdapterCore` | Converts data-register scans into bus requests and returns responses across clock domains. |
-| [JTAG_BusAdapter.bsv](hdl/src/JTAG_BusAdapter.bsv) | `mkJTAG_BusAdapter` | Registers the bus adapter as an instruction-selected system endpoint. |
-| [JTAG2AXI.bsv](hdl/src/JTAG2AXI.bsv) | `mkJTAG2AXI` | Converts bus-adapter requests into AXI4-Lite reads and writes with one outstanding transaction. |
-| [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `mkBSCANE2_BlueJ_` | Wraps BSCANE2 as a single-endpoint TAP controller interface. |
-| [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `connect_bscane2_to_target` | Forwards BSCANE2 control and TDI/TDO to a scan target. |
-| [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `connect_bscane2_ctrl` | Forwards BSCANE2 capture, shift, update, and select signals to a BlueJ endpoint. |
-| [JTAG_Xilinx.bsv](hdl/src/JTAG_Xilinx.bsv) | `mkBSCAN2JTAG` | Decodes a Xilinx USER-chain tunnel into nested-TAP signals and clocks. |
-| [JTAG_Lattice.bsv](hdl/src/JTAG_Lattice.bsv) | `mkJTAGG_BlueJ` | Presents an ECP5 JTAGG user chain (ER1/ER2) with BSCANE2 control semantics; optional LUT-delayed TCK. Needs BlueLattice. |
-| [JTAG_Lattice.bsv](hdl/src/JTAG_Lattice.bsv) | `connect_jtagg_to_target` | Forwards JTAGG control and TDI/TDO to a scan target clocked by its TCK. |
-| [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `pack_clock` | Exposes a Bluespec clock as a single-bit signal. |
-| [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `unpack_clock` | Converts a single-bit signal into a Bluespec clock. |
-| [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `unpack_reset` | Converts a single-bit signal into a reset associated with the supplied clock. |
-| [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `mkJTAGClockAdapter` | Generates TCK, inverted TCK, and their resets from bit-level clock and reset inputs. |
-| [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `mkJTAGShim` | Adapts bit-level JTAG stimulus to the generated JTAG clock domains with registered signal transfers. |
-| [ClockUtil.bsv](hdl/src/ClockUtil.bsv) | `mkJTAGTDONullCrossing` | Exposes TDO in the calling clock domain through a null crossing. |
-| [JTAG_BDPI.bsv](hdl/src/JTAG_BDPI.bsv) | `mkJTAG_Driver_OOCD` | Drives simulation JTAG signals through a BDPI OpenOCD remote-bitbang connection. |
-| [RISCV_DTM.bsv](hdl/src/RISCV_DTM.bsv) | `riscv_dtm` | Adds DTMCS and DMI endpoints with a clock-crossing DMI client to a JTAG system. |
-| [RISCV_DTM.bsv](hdl/src/RISCV_DTM.bsv) | `riscv_dtm_system` | Configures a two-endpoint RISC-V DTM system and its TAP metadata. |
-| [RISCV_DTM.bsv](hdl/src/RISCV_DTM.bsv) | `mkRISCVDTM` | Builds a standalone pin-level RISC-V JTAG DTM. |
-| [RISCV_DM.bsv](hdl/src/RISCV_DM.bsv) | `riscv_dm_register_map` | Defines the Debug Module CSR map in a BlueCSR context. |
-| [RISCV_DM.bsv](hdl/src/RISCV_DM.bsv) | `mkRISCVDM` | Implements a multi-hart RV32 Debug Module with abstract register access and System Bus Access. |
-| [RISCV_Debug.bsv](hdl/src/RISCV_Debug.bsv) | `riscv_jtag_debug` | Connects a JTAG DTM to a Debug Module within an extensible JTAG system. |
-| [RISCV_Debug.bsv](hdl/src/RISCV_Debug.bsv) | `riscv_jtag_debug_default` | Instantiates the combined debug system with two JTAG endpoints. |
-| [RISCV_Debug.bsv](hdl/src/RISCV_Debug.bsv) | `mkRISCVJTAGDebug` | Builds a pin-level RISC-V debug system exposing hart ports and a system-memory client. |
-| [fpga/FPGATop.bsv](hdl/src/fpga/FPGATop.bsv) | `mkFPGATestSimpleTop` | Wraps the JTAG LED example with a differential input clock. |
-| [fpga/FPGATop.bsv](hdl/src/fpga/FPGATop.bsv) | `mkFPGATestSimple` | Controls LED enables and blink timing through a synchronized BSCANE2 USER3 register. |
-| [fpga/FPGATop.bsv](hdl/src/fpga/FPGATop.bsv) | `mkFPGATestSimplestTop` | Exposes a test register on BSCANE2 USER3 and drives LEDs from a free-running counter. |
-
 Synchronized register endpoints transfer events and payloads together through
-`mkSyncFIFOFromCC(1, ...)`. Depth 1 minimizes storage; increase the depth to absorb
-bursts. Allow for CDC acknowledgement latency between events. Full FIFOs drop
+`mkSyncFIFOFromCC(1, ...)`. Depth 1 minimizes storage, so increase the depth to absorb
+bursts. Allow for CDC acknowledgment latency between events. Full FIFOs drop
 incoming events in hardware and report fatal overflow in simulation. See
 [system register crossings](docs/jtag_clocking.md#system-register-crossings).
+
+## Source Tree
+
+```text
+.
+├── BlueJ.mk                       BSVTools integration fragment
+├── hdl/
+│   ├── Makefile                   simulation and FPGA build entry point
+│   ├── src/
+│   │   ├── BlueJ.bsv              public package that re-exports the library
+│   │   ├── JTAG_Types.bsv         shared interfaces and types
+│   │   ├── JTAG_TAP.bsv           TAP state machine and controller
+│   │   ├── JTAG_Reg.bsv           data, instruction, and BYPASS registers
+│   │   ├── JTAG_Reg_Sync.bsv      registers synchronized to the system clock domain
+│   │   ├── JTAG_System.bsv        endpoint helpers and system builder
+│   │   ├── JTAG_BusAdapter.bsv    clock-crossing bus adapter
+│   │   ├── JTAG2AXI.bsv           AXI4-Lite master on top of the bus adapter
+│   │   ├── JTAG_Xilinx.bsv        BSCANE2 integration and nested-TAP tunnel
+│   │   ├── JTAG_Lattice.bsv       ECP5 JTAGG user chain adapter, needs BlueLattice
+│   │   ├── JTAG_BDPI.bsv          OpenOCD remote-bitbang driver for simulation
+│   │   ├── ClockUtil.bsv          clock, reset, and TDO helpers
+│   │   ├── RISCV_DMI.bsv          DMI types
+│   │   ├── RISCV_DTM.bsv          RISC-V JTAG DTM
+│   │   ├── RISCV_DM.bsv           RISC-V Debug Module
+│   │   ├── RISCV_Debug.bsv        DTM and Debug Module combined
+│   │   ├── bdpi/                  C++ side of the remote-bitbang driver
+│   │   ├── fpga/                  example tops, constraints, and Vivado script
+│   │   ├── rtl/                   Verilog cells imported through BVI
+│   │   └── script/                Vivado constraints for JTAG2AXI
+│   └── test/                      Bluesim, Verilog, and OpenOCD tests
+├── docs/                          clocking and RISC-V debug design notes
+├── dep/                           pinned direct Git submodules
+└── nix/                           reproducible x86_64-linux development shell
+```
+
+The main public package is [`BlueJ.bsv`](hdl/src/BlueJ.bsv). Lower-level
+packages can also be imported directly when a design needs only part of the
+library.
 
 ## Bus Adapter
 
@@ -315,24 +290,6 @@ The defaults are:
 
 Override `FPGA_TOP_MODULE`, `FPGA_MAIN_MODULE`, `PART`, `CONSTRAINTS`, or
 `SCRIPT` as needed for another design.
-
-## Project Layout
-
-```text
-.
-├── BlueJ.mk              BSVTools integration fragment
-├── hdl/
-│   ├── Makefile          simulation and FPGA build entry point
-│   ├── src/              synthesizable BlueJ sources and FPGA wrappers
-│   └── test/             Bluesim, Verilog, and OpenOCD tests
-├── docs/                 clocking and RISC-V debug design notes
-├── dep/                  pinned direct Git submodules
-└── nix/                  reproducible x86_64-linux development shell
-```
-
-The main public package is [`BlueJ.bsv`](hdl/src/BlueJ.bsv). Lower-level
-packages can also be imported directly when a design needs only part of the
-library.
 
 ## Documentation
 
