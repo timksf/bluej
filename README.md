@@ -32,11 +32,12 @@ Still experimental:
 - Git with submodule support.
 - Nix flakes, or local installations of Bluespec, GCC, CMake, and Icarus
   Verilog.
-- OpenOCD for the remote-bitbang example.
+- OpenOCD for the remote-bitbang example, included in the Nix shell.
 - Vivado for the Xilinx FPGA flow.
 
-The provided Nix development shell currently supports `x86_64-linux`. OpenOCD
-and Vivado are not included in that shell.
+The provided Nix development shell currently supports `x86_64-linux`. It
+includes a pinned upstream OpenOCD, because the 0.12.0 release has no RTT
+commands for RISC-V targets. Vivado is not included in that shell.
 
 ## Getting Started
 
@@ -275,6 +276,16 @@ The implementation targets the
 [RISC-V External Debug Support Specification 0.13.2](https://docs.riscv.org/reference/debug-trace-ras/debug/v0.13.2/_attachments/riscv-debug.pdf).
 See [`riscv_dtm.md`](docs/riscv_dtm.md) for the implemented profile,
 interfaces, register map, reset behavior, and verification scope.
+
+OpenOCD can use RTT through System Bus Access while the hart keeps running. The
+OpenOCD in the Nix shell needs two settings for a hart without writable `misa`
+and without address translation.
+
+```tcl
+<target> configure -detect-misa off
+init
+riscv virt2phys_mode off
+```
 
 ## Xilinx FPGA Flow
 
